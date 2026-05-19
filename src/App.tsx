@@ -1,14 +1,17 @@
+import { createBrowserRouter } from "react-router";
+import { RouterProvider } from "react-router/dom";
+
 import Login from "./components/auth/login";
 import Header from "./components/client/header";
+import Register from "./components/auth/register";
+import HomeLayout from "./layouts/home.layout";
 
 const App = () => {
-  return (
-    <>
-      <Header></Header>
-      <div className="container mx-auto flex items-center justify-center h-[calc(100vh-72px)]">
-        <Login />
-      </div>
-    </>
-  );
+  const router = createBrowserRouter([
+    { path: "/", element: <HomeLayout></HomeLayout> },
+    { path: "/login", element: <Login /> },
+    { path: "/register", element: <Register /> },
+  ]);
+  return <RouterProvider router={router} />;
 };
 export default App;

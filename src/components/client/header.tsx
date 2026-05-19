@@ -1,12 +1,15 @@
 import { Link, useNavigate } from "react-router-dom";
-import logo from "../../assets/images/logo.png";
 import type { MenuProps } from "antd";
 import { Avatar, Button, Dropdown, message, Space, Tooltip } from "antd";
-
 import { useState } from "react";
+
+import logo from "../../assets/images/logo.png";
 import fakeAvt from "../../assets/images/dashboard-item.webp";
+import { dataAppContext } from "../../store/app.context";
 const Header = () => {
   const [user, setUser] = useState(false);
+  const { dataUser } = dataAppContext();
+  console.log("dataUser:", dataUser);
   const userMenuItems: MenuProps["items"] = [
     {
       label: "1st menu item",
@@ -50,7 +53,7 @@ const Header = () => {
             </a>
           </nav>
         </div>
-        {user ? (
+        {dataUser ? (
           <>
             <Dropdown menu={{ items: userMenuItems }}>
               <div className="flex items-center cursor-pointer gap-2">
@@ -61,7 +64,9 @@ const Header = () => {
                   src={fakeAvt}
                 />
                 <div className="hidden md:block">
-                  <span className="text-sm font-medium">Người dùng</span>
+                  <span className="text-sm font-medium">
+                    {dataUser.fullName}
+                  </span>
                   {/* <DownOutlined className="text-xs ml-1" /> */}
                 </div>
               </div>
@@ -69,12 +74,16 @@ const Header = () => {
           </>
         ) : (
           <div className="flex items-center ">
-            <button className="text-green-500 inline-block border-1 border-solid border-green-500 rounded-2xl py-1 px-3 font-medium hover:bg-green-500 hover:text-white">
-              Đăng ký{" "}
-            </button>
-            <button className="bg-green-500 hover:bg-white hover:text-green-500 inline-block ml-2 text-white border-1 border-solid border-green-500 rounded-2xl py-1 px-3 font-medium ">
-              Đăng nhập{" "}
-            </button>
+            <Link to="/register">
+              <button className="text-green-500 inline-block border-1 border-solid border-green-500 rounded-2xl py-1 px-3 font-medium hover:bg-green-500 hover:text-white">
+                Đăng ký{" "}
+              </button>
+            </Link>
+            <Link to="/login">
+              <button className="bg-green-500 hover:bg-white hover:text-green-500 inline-block ml-2 text-white border-1 border-solid border-green-500 rounded-2xl py-1 px-3 font-medium ">
+                Đăng nhập{" "}
+              </button>
+            </Link>
           </div>
         )}
       </header>
